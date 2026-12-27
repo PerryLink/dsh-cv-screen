@@ -1,5 +1,9 @@
 # dsh-cv-screen
 
+[![npm version](https://img.shields.io/npm/v/dsh-cv-screen?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-cv-screen)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-cv-screen?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-cv-screen?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的纯本地简历批量初筛与面试追问插件：离线去重合并多渠道投递、按 JD 结构化评分表打分并锚定原文证据、内置一键盲审脱敏开关与候选人定制化面试题生成。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-cv-screen'
 > 导入 `./candidates/` 里的 20 份简历并去重，根据这份高级后端工程师 JD 拆解评分维度，先开启盲审脱敏再输出候选人排名和前 3 名的定制化面试追问清单。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-cv-screen`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -76,7 +85,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-cv-screen'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 

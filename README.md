@@ -9,7 +9,7 @@
 **面向 DeepSeek Harness 的纯本地简历批量初筛与面试追问插件：离线去重合并多渠道投递、按 JD 结构化评分表打分并锚定原文证据、内置一键盲审脱敏开关与候选人定制化面试题生成。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero native deps
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero native deps
 <!-- /automd:compat -->
 
 > **双轴隐私边界**：轴1 执行隔离：`Plugin Local-Only`（全部候选人简历解析、去重、脱敏与评分均在本机离线运行，零 PII 上传云端）；轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（建议开启 `cv_blind_anonymize` 盲审脱敏后再将候选人摘要交由远端模型做深度面试追问）。
@@ -84,7 +84,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-cv-screen'
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25`
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
 - **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ

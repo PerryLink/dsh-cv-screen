@@ -33,6 +33,7 @@ export function createTools(engine: CvScreenEngine) {
       schema: { type: 'object', additionalProperties: false, properties: { rubric_json: { type: 'string', required: true } } },
       render: (_args, value) => text(`Rubric ready: ${value.rubric_json}`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const rubric: JdRubric = { title: args.title, minYearsExp: args.min_years_exp, mustHaveSkills: args.must_have_skills, niceToHaveSkills: args.nice_to_have_skills ?? [] }
       return { rubric_json: JSON.stringify(rubric) }
@@ -47,6 +48,7 @@ export function createTools(engine: CvScreenEngine) {
       schema: { type: 'object', additionalProperties: false, properties: { ranked: { type: 'array', items: { type: 'string' }, required: true } } },
       render: (_args, value) => text(value.ranked.join('\n') || 'No candidates ingested.'),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const scores = engine.scoreCandidates(JSON.parse(args.rubric_json) as JdRubric)
       return {
@@ -63,6 +65,7 @@ export function createTools(engine: CvScreenEngine) {
       schema: { type: 'object', additionalProperties: false, properties: { anonymized_text: { type: 'string', required: true } } },
       render: (_args, value) => text(value.anonymized_text.slice(0, 6000)),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return { anonymized_text: blindAnonymizeResume(args.resume_text) }
     },
@@ -76,6 +79,7 @@ export function createTools(engine: CvScreenEngine) {
       schema: { type: 'object', additionalProperties: false, properties: { questions: { type: 'array', items: { type: 'string' }, required: true } } },
       render: (_args, value) => text(value.questions.map((q, i) => `${i + 1}. ${q}`).join('\n')),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return { questions: engine.generateQuestions(args.candidate_id, JSON.parse(args.rubric_json) as JdRubric) }
     },

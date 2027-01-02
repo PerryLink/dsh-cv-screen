@@ -1,0 +1,8 @@
+{
+  "name": "dsh-cv-screen",
+  "meta": {
+    "title": "CV Screen Offline Resume Screening & Blind Review",
+    "summary": "100% offline resume screening for DeepSeek Harness with multi-channel dedup, blind-review PII anonymization, evidence-cited JD rubric scoring, and tailored interview questions.",
+    "detail": "dsh-cv-screen provides 5 local-only tools for DeepSeek Harness (DSH 0.4.x)—cv_ingest_batch, cv_parse_jd_rubric, cv_score_candidates, cv_blind_anonymize, and cv_generate_questions—to deduplicate multi-channel applications, score candidates with line-anchored evidence, anonymize PII for blind review, and generate targeted STAR interview questions with zero native dependencies. See docs/MARKET-en.md for full details."
+  }
+}

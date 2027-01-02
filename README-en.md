@@ -1,95 +1,48 @@
 # dsh-cv-screen
 
-[简体中文](README.md) | English
+[简体中文](README.md) | **English** | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-> Privacy-first local resume batch screener with JD rubric scoring, blind PII anonymization, and tailored interview question generation (`perrylink-cv-screen`).
+100% offline batch resume screening and interview-prep plugin for **DeepSeek Harness (DSH 0.4.x)** (Cordis ID: `perrylink-cv-screen`). Deduplicates multi-channel applications, scores candidates against structured JD rubrics with line-anchored evidence, provides one-click blind-review PII anonymization, and generates tailored STAR interview questions.
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: Strictly local resume parsing and anonymization; zero candidate PII uploaded
-- **License**: Apache-2.0
-<!-- /automd:compat -->
-
-## Overview
-
-`dsh-cv-screen` helps hiring managers and HR teams screen candidate batches fairly and transparently. It parses job descriptions into weighted scoring rubrics, strips sensitive PII for blind review, scores candidates with explicit evidence citations, and generates targeted interview questions for each shortlisted applicant.
-
-## Quick Start
-
-Install the plugin in DeepSeek Harness:
+## Installation
 
 ```bash
-dsh plugin add dsh-cv-screen
+dsh plugin --profile <name> add dsh-cv-screen
 ```
 
-Or configure it in `cordis.patch.yml`:
-
-```yaml
-plugins:
-  perrylink-cv-screen:
-    blindModeDefault: true
-```
-
-**First prompt to try**:
-
-> Parse our Senior Backend JD into a weighted rubric, ingest the 15 resumes in `./candidates`, anonymize names/phones/emails for blind review, score them with evidence, and draft 5 probing questions for the top 3.
-
-## Core Capabilities
-
-- **Batch Resume Ingestion**: Indexes text/Markdown/JSON resumes in a folder with structured timeline extraction (`cv_ingest_batch`).
-- **Weighted JD Rubric Builder**: Converts a job description into must-have gates and weighted evaluation dimensions (`cv_parse_jd_rubric`).
-- **Evidence-Backed Scoring**: Scores candidates deterministically against rubric criteria without black-box rankings (`cv_score_candidates`).
-- **Blind PII Anonymization**: Redacts names, phone numbers, emails, photos, age, gender, and school identifiers for bias-reduced screening (`cv_blind_anonymize`).
-- **Targeted Interview Questions**: Generates role-specific follow-up questions focused on verified experience gaps or project claims (`cv_generate_questions`).
-
-## How It Works
-
-1. Build a transparent scoring rubric from the JD via `cv_parse_jd_rubric`.
-2. Ingest resumes (`cv_ingest_batch`) and optionally run `cv_blind_anonymize` before sharing with interviewers.
-3. Score candidates (`cv_score_candidates`) and generate structured interview guides (`cv_generate_questions`).
+- **Compatibility**: DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` default PTC mode), Node.js `^24.22.3 || >=26.13.1`, zero native dependencies.
+- **Scanned PDF Pairing**: Pair with `dsh-ingest` to extract local OCR text from image-based resumes before batch ingestion.
 
 ## Tools
 
-| Tool | Purpose | Side Effects |
+This is a tool-only plugin (no standalone Web UI) registering 5 local tools:
+
+| Tool | Risk Level | Description |
 | --- | --- | --- |
-| `cv_ingest_batch` | Ingest and structure a batch of local candidate resumes | Writes local session index |
-| `cv_parse_jd_rubric` | Parse a job description into weighted must-have and nice-to-have criteria | Read-only |
-| `cv_score_candidates` | Score candidates against a rubric with matched evidence snippets | Read-only |
-| `cv_blind_anonymize` | Redact candidate PII and demographic markers for blind review | Read-only / optional redacted export |
-| `cv_generate_questions` | Generate tailored technical and behavioral interview questions per candidate | Read-only |
+| `cv_ingest_batch` | R1 Local Write | Batch-ingests local resume text and merges duplicate multi-channel applications via normalized phone/email hashes. |
+| `cv_parse_jd_rubric` | R0 Read-Only | Parses a job description into weighted must-have and nice-to-have evaluation dimensions. |
+| `cv_score_candidates` | R0 Read-Only | Scores candidates against the rubric with clear rejection reasons and line-numbered resume evidence anchors. |
+| `cv_blind_anonymize` | R0 Read-Only | Produces a blind-review view masking names, contact info, age, gender, and bias-triggering fields. |
+| `cv_generate_questions` | R0 Read-Only | Generates customized STAR interview follow-up questions based on resume gaps and JD priorities. |
+
+## Typical Workflow
+
+1. **Ingest & Anonymize**: Run `cv_ingest_batch` to deduplicate resumes, then call `cv_blind_anonymize` for blind review.
+2. **Score with Evidence**: Parse the JD via `cv_parse_jd_rubric` and rank candidates using `cv_score_candidates` with verbatim line citations.
+3. **Prepare Interviews**: Generate tailored follow-up checklists for shortlisted candidates via `cv_generate_questions`.
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `blindModeDefault` | `boolean` | `true` | Strip PII by default before scoring summaries are rendered |
+No plugin-level configuration keys are required. All 5 tools work out of the box immediately after installation.
 
-## Security & Privacy Boundaries
+## Security & Privacy
 
-- **Local-Only Candidate PII**: Resumes and contact information remain strictly on your machine.
-- **Human-in-the-Loop Hiring**: Outputs are decision-support rubrics; final hiring decisions always remain human-led.
+- **Network Policy**: `Plugin Local-Only` / `Egress: Unknown (Host-Managed)`. All parsing, deduplication, anonymization, and scoring run offline locally; run `cv_blind_anonymize` before sharing summaries with remote LLMs.
+- **Fair-Hiring & Human Oversight**: Never use legally protected attributes as rejection filters; rubric scores assist reviewers while humans make final hiring decisions.
 
-## Compatibility
+## Documentation & License
 
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Does `cv_blind_anonymize` modify the original resume files?**
-No. It produces anonymized copies or views while keeping original files untouched.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs with `dsh-action-ledger` for hiring-loop follow-ups and `dsh-hitl-form` for hiring committee sign-offs.
-
-## Development & License
-
-```bash
-pnpm install
-pnpm run check
-```
-
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+- Chinese Market Listing: [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- English Market Listing: [docs/MARKET-en.md](docs/MARKET-en.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- License: Apache-2.0 (see [LICENSE](LICENSE))

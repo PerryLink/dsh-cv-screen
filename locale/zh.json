@@ -1,0 +1,8 @@
+{
+  "name": "dsh-cv-screen",
+  "meta": {
+    "title": "CV Screen 纯本地简历批量初筛与盲审脱敏",
+    "summary": "面向 DeepSeek Harness 的 100% 离线简历初筛与面试追问插件：多渠道去重合并、一键盲审 PII 脱敏、带原文证据锚点的 JD 结构化评分与定制化面试题生成。",
+    "detail": "dsh-cv-screen 为 DeepSeek Harness（DSH 0.4.x）提供 5 个纯本地工具（cv_ingest_batch、cv_parse_jd_rubric、cv_score_candidates、cv_blind_anonymize、cv_generate_questions），离线完成多渠道重复投递合并、JD 硬门槛/加分项打分、盲审 PII 脱敏及 STAR 面试追问提纲生成，零原生依赖。详细市场说明见 docs/MARKET-zh.md。"
+  }
+}
